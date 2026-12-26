@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bouldering Year Plan</title>
+<meta name="claude:search" content="A 52-week bouldering training plan for a V4–V6 climber, with weekly runs, a ride and gym work, shown as a wall of weekly bars in six colour-coded phases. Pick a week to see its seven days, tick sessions off, log minutes and RPE to get a weekly load ratio, mark how you come in to each session, log hang weights, and record strength benchmarks every 8 weeks. Includes a re-check schedule, RPE guide, injury rules and sources. A periodised climbing training calendar and tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday training tool, coach-direct
+   IDEA a gym's route-setting board: phases coded like hold tape colours
+   PICTURE 52-week periodisation wall: one bar per week, height = intensity, deloads short; click a week
+   COLOUR white / near-black, tape colours green, yellow, red, purple, ink, grey
+   TYPE Barlow Condensed display + Barlow text
+   LAYOUT title row with start date; year wall full width; selected week's 7 days below; reference sections */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131519);--ink:light-dark(#15171b,#eef0f3);--soft:light-dark(#5b616b,#a3a9b3);--line:light-dark(#e3e5e9,#2a2e35);--card:light-dark(#f4f5f7,#1b1e23);
+--cap:#22a861;--bas:#f0b800;--max:#e2363b;--pow:#7a45e0;--pe:#1673c4;--per:light-dark(#15171b,#eef0f3);--tra:#9aa1ab}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:32px;margin-bottom:14px}h3{font-size:22px}
+p{margin:.4em 0;max-width:70ch}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+.sub{color:var(--soft);margin-top:8px}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:4px}
+input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
+select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px}
+input:focus-visible,textarea:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--pow);outline-offset:2px}
+button{font:inherit;cursor:pointer}
+.wall{margin-top:26px}
+.phs{display:grid;grid-template-columns:repeat(52,minmax(0,1fr));gap:3px;margin-bottom:6px}
+.ph{font:600 14px/1.2 "Barlow Condensed",sans-serif;padding-top:6px;border-top:5px solid;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bars{display:grid;grid-template-columns:repeat(52,minmax(0,1fr));gap:3px;height:clamp(150px,24vw,240px);align-items:end;border-bottom:2px solid var(--ink)}
+.bar{border:0;padding:0;border-radius:4px 4px 0 0;min-height:8px;position:relative;transition:transform .15s}
+.bar.dl{background-image:repeating-linear-gradient(135deg,transparent 0 3px,rgba(255,255,255,.45) 3px 6px)}
+.bar:hover{transform:translateY(-3px)}
+.bar.sel{outline:3px solid var(--ink);outline-offset:2px}
+.bar.now::after{content:"";position:absolute;left:50%;top:-14px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--ink)}
+.ticks{display:grid;grid-template-columns:repeat(52,minmax(0,1fr));gap:3px;font-size:13px;color:var(--soft);margin-top:4px}
+.ticks span{text-align:center;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;color:var(--soft)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.wk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin-bottom:18px}
+.nav{display:flex;gap:8px}
+.nav button{min-width:44px;min-height:44px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font-size:18px;font-weight:600}
+.nav button:hover{background:var(--card)}
+.tag{display:inline-block;font:700 14px/1 Barlow,sans-serif;padding:6px 9px;border-radius:6px;color:#fff;margin-right:6px;white-space:nowrap}
+.goal{margin-top:6px;color:var(--soft)}
+.note{background:var(--card);border-left:5px solid var(--tra);padding:10px 14px;border-radius:6px;margin:0 0 16px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.day{background:var(--card);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px;border-top:5px solid var(--c)}
+.day.rest{background:transparent;border:1.5px dashed var(--line);border-top:5px solid var(--line)}
+.dn{font:700 15px/1 Barlow,sans-serif;color:var(--soft)}
+.dt{font:700 20px/1.1 "Barlow Condensed",sans-serif}
+.day ul{margin:0;padding-left:18px;font-size:15px;line-height:1.4}
+.day li{margin:4px 0}
+.done{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px;font-size:14px;font-weight:600;min-height:44px;cursor:pointer}
+.done input{width:22px;height:22px;min-height:0;accent-color:var(--cap)}
+.day.ok{opacity:.6}
+.day.ok:not(.open)>ul,.day.ok:not(.open)>.ld,.day.ok:not(.open)>label.hl{display:none}.day.ok .dt{cursor:pointer}.day.ok .dt::after{content:' ✓';color:var(--soft)}.day.ok:not(.open)::after{content:'Done. Tap the title to open';display:block;font-size:13px;color:var(--soft)}
+#nT{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:inherit;margin-top:4px}
+.nrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0}.nrow input{width:20px;height:20px;min-height:0;vertical-align:middle}
+#nAdd,.nl button{min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:inherit;font:inherit;font-weight:600;cursor:pointer}#nAdd:disabled{opacity:.5;cursor:default}
+.nl{list-style:none;padding:0;margin:0;display:grid;gap:10px}.nl li{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:4px}.nl .nm{font-size:13px;color:var(--soft)}.nl .nst{font-weight:700}.nl .nr{border-left:3px solid var(--cap);padding-left:10px}.nl li.dn{opacity:.75}.nl button{justify-self:start;min-height:36px;padding:4px 10px;font-size:13px}
+.ld{display:flex;gap:8px}.ld label{flex:1;font-size:13px;margin:0;color:var(--soft)}.ld input{width:100%;padding:6px 8px;min-height:40px}
+.hl{font-size:13px;margin:0;color:var(--soft)}.hl input,.hl select{width:100%;padding:6px 8px;min-height:40px;margin-top:2px}.hl select{font-size:15px;padding:6px 4px}.hl span{display:block;font-weight:400;margin-top:3px}.hl textarea{display:block;width:100%;font:inherit;font-size:15px;line-height:1.4;padding:6px 8px;margin-top:2px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.sets{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.st{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:8px;font-size:13px;font-weight:600;cursor:pointer}.st input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--cap)}.st:has(input:checked){opacity:.55}
+.day s{color:var(--soft)}.day .sk{display:block;font-weight:600}
+.push{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}.push button{min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:inherit;font:inherit;font-weight:600;cursor:pointer}.dn span{font-weight:400;color:var(--soft);margin-left:6px}
+.alt{background:var(--card)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft)}
+td.n{white-space:nowrap;font-weight:700}
+.log input{width:92px;padding:6px 8px}
+ol,ul.r{padding-left:20px}ol li,ul.r li{margin:6px 0}
+.small{font-size:14px;color:var(--soft)}
+a{color:inherit;text-decoration-thickness:1.5px;text-underline-offset:2px}
+.src summary{font:700 22px/1.2 "Barlow Condensed",sans-serif;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}
+.src summary::before{content:"+";display:inline-block;width:1em}.src[open] summary::before{content:"–"}
+.src summary::-webkit-details-marker{display:none}.src .cols{margin-top:10px}.src h3{margin-bottom:6px}
+@media(max-width:1000px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}.ph{font-size:13px}
+.chk tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.chk tr:first-child{display:none}.chk td{display:block;border:0;padding:2px 0}.chk td:nth-child(2){color:var(--soft);font-weight:600}}
+@media(max-width:440px){.days{grid-template-columns:minmax(0,1fr)}.wk{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+.yn{font-size:13px;margin:2px 0 6px;color:var(--soft)}.yn:empty,.day.ok.open .yn{display:none}
+.sync{font-size:12px;color:var(--soft);margin-top:4px;max-width:220px}.adj{font-size:13px;margin:2px 0 6px;font-weight:600}
+.cl{list-style:none;padding:0;margin:0;display:grid;gap:10px}.cl li{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:4px;font-size:15px}.cl .clh{font-size:13px;color:var(--soft);font-weight:600}.cl b{font-weight:600}
+</style></head><body>
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div><h1>Your bouldering year, V4–V6 to the next grade</h1>
+    <p class="sub">6 days on, 1 off · climbing, weights, two runs and a ride · 52 weeks in six phases</p></div>
+    <div><label for="start">Day 1 is</label><input type="date" id="start"><div id="syncS" class="sync" role="status"></div></div>
+  </div>
+  <div class="wall" aria-label="52-week plan; each bar is a week, taller means harder">
+    <div class="phs" id="phs"></div>
+    <div class="bars" id="bars"></div>
+    <div class="ticks" id="ticks"></div>
+    <div class="key" id="key"></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="wk">
+    <div><h2 id="wkT" style="margin:0"></h2><div class="goal" id="wkG"></div></div>
+    <div class="nav"><button id="prev" aria-label="Previous week">‹</button><button id="today">This week</button><button id="next" aria-label="Next week">›</button></div>
+  </div>
+  <div class="push"><button id="push">Rest today, push the plan</button><button id="unpush" hidden>Undo last push</button><span id="pushT" class="small"></span></div>
+  <div id="wkN"></div>
+  <div class="days" id="days"></div>
+  <p id="wkL" style="margin-top:14px;font-weight:600"></p>
+  <p class="small">Load is minutes × RPE for each day, added up for the week and set against the average of your last few full weeks, deloads left out. Enter the day's total minutes, runs and rides included, and one RPE for how hard the whole day felt. “Coming in” is how you feel at the start against last time; the colours are explained under How often to re-check. “What else happened” is for anything that went differently: a swapped session, a skipped exercise, a tweak, sleep or stress. Everything is saved in this browser only, except notes for Claude.</p>
+</div></section>
+
+<section class="band" id="coach" style="padding-top:0"><div class="wrap">
+  <h2>Your sessions and Claude’s feedback</h2>
+  <p class="small">What you wrote under “What else happened”, how it changed the plan, and Claude’s feedback on the session. Newest first.</p>
+  <ul class="cl" id="cl"></ul>
+</div></section>
+
+<section class="band" id="notes" style="padding-top:0"><div class="wrap">
+  <h2>Notes for Claude</h2>
+  <p class="small">Anything to change, fix or remember: a tweak to a session, a pain, an idea. Each note waits here until Claude reviews it, then shows what was done. To get them reviewed, say “check my notes” in a chat with Claude. Only you and Claude can read them.</p>
+  <label class="hl" for="nT">Note</label>
+  <textarea id="nT" rows="3" placeholder="e.g. For running, let me add distance"></textarea>
+  <div class="nrow"><label class="small"><input type="checkbox" id="nW" checked> About the week on screen</label><button id="nAdd" disabled>Add to queue</button><span id="nS" class="small" role="status">Loading…</span></div>
+  <ul class="nl" id="nL"></ul>
+</div></section>
+
+<section class="band alt"><div class="wrap cols">
+  <div>
+    <h2>How hard is hard: RPE</h2>
+    <p>Every load in the plan is set by effort, not a fixed number, so it adjusts to good and bad days. Sets, tries and minutes on the cards are ceilings: start at the low end and add only when you keep coming back better.</p>
+    <div class="scroll"><table>
+      <tr><th>RPE</th><th>Feels like</th></tr>
+      <tr><td class="n">10</td><td>Absolute max, nothing left</td></tr>
+      <tr><td class="n">9</td><td>1 more rep. On a 10 s hang, 3–4 s still in hand</td></tr>
+      <tr><td class="n">8</td><td>2 more reps. On a 10 s hang, 5–6 s in hand</td></tr>
+      <tr><td class="n">7</td><td>3 more reps, solid but controlled</td></tr>
+      <tr><td class="n">6</td><td>Moderate, could chat between sets</td></tr>
+      <tr><td class="n">4–5</td><td>Easy, warm-up or ARC pace</td></tr>
+    </table></div>
+  </div>
+  <div>
+    <h2>Every session</h2>
+    <ol>
+      <li><b>Decide the session before you start:</b> the card is the plan. Set a timer for the climbing and stop when it goes, even on a good day. Save it; it will be more fun next time.</li>
+      <li><b>Warm up 20–30 min:</b> 5 min pulse raiser, shoulder and wrist circles, then easy climbing building to your flash grade minus two, with one technique focus for the day, a different one each session: quiet feet, flags, drop-knees, deadpoints, high steps, heel and toe hooks. Grip order: jugs, slopers, three-finger drag, big edges, crimps last.</li>
+      <li><b>Before hangs:</b> 3 progressive hangs at about 50%, 70% and 85% of today's weight. If the 85% hang already feels like a max, no max hangs today.</li>
+      <li><b>Before limit work:</b> 1–3 hard pulls of 3–5 s, then rest 3–5 min. This wakes the fingers up; it is not training.</li>
+      <li><b>Hard work first,</b> volume and gym work after. Fingers before weights.</li>
+      <li><b>Stop the set</b> when movement quality drops, not when you fail. <b>Stop the session</b> when you move slower, your fingers get sore or your focus goes: under about 90% of the day's best on a bouldering or power day, 80% on an endurance day. Err on the side of too little.</li>
+      <li><b>Film hard goes:</b> on projects and limit problems, record each attempt and watch it in the rest. Name why you fell and change one thing at a time.</li>
+      <li><b>Cool down:</b> 5 min easy climbing, forearm and hip stretches.</li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Benchmarks</h2>
+  <p>Retest every 8 weeks, on Day 6 at the end of a deload week, so every test meets the same rested state. Use the same edge, grip, warm-up and rests each time, and weigh in: what counts is body weight plus added weight. The max hang is the heaviest 10 s hang that still leaves 3 s in hand, never a hang to failure.</p>
+  <p>A finger test can read a few percent high or low on any day, so one 2.5 kg step is noise. Count 5 kg or more, or a change that shows on two tests running. Testing more often than this mostly measures noise, and max pulls in between “just to see” are testing, not training. Saved in this browser.</p>
+  <p><b>Can't hold body weight on 20 mm?</b> Stay on 20 mm and take weight off with a pulley and counterweight (best) or your feet on a bathroom scale. Record it as a minus, e.g. “−8 kg @ 72 kg”; each test should bring it closer to zero. Do not switch edges to make the test easier. <b>No shoes?</b> The hang and pull-up tests need none. Do the board flash at the start of your next board session, or use a flash from the last week and write its date next to it.</p>
+  <div class="scroll"><table class="log" id="log"></table></div>
+  <p class="small" id="logN" hidden>* Entered under an earlier test schedule. Kept as you typed it.</p>
+  <h2 style="margin-top:40px">How often to re-check</h2>
+  <p>Strength is slow to change, so test it rarely and, between tests, judge it by your usual hang weight feeling easier. Injury risk moves from session to session, so check it often and cheaply. Paradigm publishes no retest schedule. His coaching checks readiness daily and checks in weekly, and the one full programme of his that is public finds your maxes once, in week 1 of a 9-week cycle.</p>
+  <div class="scroll"><table class="chk">
+   <tr><th>When</th><th>Check</th><th>What changes the plan</th></tr>
+   <tr><td class="n">Every session</td><td>Check-in, then the warm-up hangs</td><td>Before you start, check energy, motivation and body. Low energy, dreading the session or something sore: do the easy day or rest, and move the hard session back a day. If your usual hang weight would have to drop by about 20% to get through the session, skip max hangs and limit work and climb easy.</td></tr>
+   <tr><td class="n">Next morning</td><td>Fingers, elbows, shoulders, before any warm-up</td><td>Sore, newly swollen or stiff fingers mean yesterday was too much: take two rest days, then train at half intensity until they feel normal, and add back 10% at a time. Judge it cold; a sore finger feels better once it is warm, and that hides it.</td></tr>
+   <tr><td class="n">Every 7 days</td><td>Session colours and sore mornings first, load ratio second</td><td>An orange day: add a rest day before the next hard session. A red day, or two oranges: several easy days, with no hangs or limit work until you come in feeling normal. Ratio above 1.3: no increases next week. Climbing days above 1.5: make Day 3 or Day 5 a rest day and drop the hardest finger session. The ratio is a rough flag that this week is more than usual. It does not predict injury.</td></tr>
+   <tr><td class="n">Every 4 weeks</td><td>Deload, and a look back</td><td>No hangboard, half the sets. Look back over the block: is the same hang weight feeling easier, are you getting more clean laps on the same board set, were most days green? If not, add rest before you add training. Still tweaky at the end: repeat the deload and book a physio. Deload early if the same hang weight has felt harder two weeks running.</td></tr>
+   <tr><td class="n">Every 8 weeks</td><td>Benchmarks</td><td>Hang or pull-up flat or down on two tests running: fix sleep, food and load first, then change one thing in the stalled work, not the whole week. A flat hang at week 8 is normal: the capacity phase has no max hangs. Flash and send grades can stand still through the training phases; they are due in weeks 41–48. Also tally why you fell from your project film: fingers, feet and body position, hesitation, or running out of gas. Aim the next block at that.</td></tr>
+  </table></div>
+  <p class="small" style="margin-top:10px"><b>Session colours</b> (Paradigm's “only green days”): a session's colour is how you come back from it, so you only know it at the next one. Green, better than last time. Yellow, the same. Orange, down a little, carrying fatigue or sore the next morning; extra rest can still turn it around. Red, way down, and it can take days or weeks to get back. Mark it under “Coming in” on each day. Fewer green sessions beat more tired ones.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap cols">
+  <div>
+    <h2>Rules that keep you climbing</h2>
+    <ul class="r">
+      <li><b>Rule one: do not get injured.</b> Any day you rest for pain, a tweak or soreness, press “Rest today, push the plan” under the week. Every session moves back a day and nothing is skipped or doubled up. Paradigm’s own programme works the same way: you drag it forward as far as you need and pick up exactly where you left off.</li>
+      <li>Sore fingertip pads after hanging are skin, not tendon: fine to carry on. Check for split skin, chalk up, lotion at night. Pain deep in a finger joint, or when you bend the fingertip against resistance, is different: stop finger work and do the next-morning check.</li>
+      <li>Sharp finger, elbow or shoulder pain: stop that exercise for the day. A pop or sudden pain at the base of a finger, or a finger joint that is newly swollen and will not bend fully: get it assessed before you climb again. Pain over 3/10 the next morning: back off as in the re-check table. Still there after a week: see a physio.</li>
+      <li>Keep 48 h or more between hard finger days (hangs, limit, board limit) and two finger-rest days after max hangs. The template does both: hangs on Day 1, then Day 4 and Day 6. That is a floor, not a promise: if you come in flat, wait another day.</li>
+      <li>Max hangs once a week here, never more than twice. End every hang with 3 s or more in hand, and at once if your grip opens or shifts. Board, limit and project days load the same fingers, so they count too.</li>
+      <li>Every 4th week is a deload (hatched bars): same days, half the sets, RPE 2 lower, no hangboard, no limit bouldering. Worn down: cut more. Feeling great: keep more of the easy climbing, but still no hangboard.</li>
+      <li>Keep the same sessions for a 4-week block, then change one thing (wall angle, hold type, sets or rest), never several at once. The phases do most of this for you.</li>
+      <li>Raise weekly load by 10% at most. Outside deload weeks, a load ratio above 1.3 means hold.</li>
+      <li>Keep crimping to under half of your climbing. Use open hand and three-finger drag for the rest.</li>
+      <li>Runs and rides stay easy unless the card says otherwise, and no run goes more than 10% past your longest of the last 30 days. They rest your fingers, not your whole body, so they count toward weekly load. On a day with climbing and a run, climb first or keep them hours apart.</li>
+      <li>Climb down when you can. The serious bouldering injuries are mostly ankles and knees, from falls and jumps.</li>
+      <li>Missed a session for any other reason? The plan adjusts itself: when you open it, any session you have not logged becomes today's and the rest follow. To drop one instead, tick it Done. Never stack two hard days to catch up.</li>
+      <li>Sleep 7–9 h at a regular bedtime, enough to wake rested; regularly under 7 h is too little. Paradigm ranks sleep second only to managing load: a short night or a few drinks after a good session can undo it. Eat enough protein (about 1.6 g per kg of body weight per day).</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Adjusting it</h2>
+    <ul class="r">
+      <li><b>Sick, travelling or injured:</b> push the plan a day for every day off; you pick up where you left off. Run down for a few days but not hurt: keep the days and cut sets and intensity instead. After a week or more off, make the first week back a deload week’s load before you carry on.</li>
+      <li><b>Too much new at once:</b> start with the climbing days plus what you already do. Add one new piece (the gym day, then the push work) every 4 weeks, once the last one has stuck.</li>
+      <li><b>Short on time:</b> do the first item on the card, then skill or mobility. The rest is optional.</li>
+      <li><b>Tweaky finger:</b> keep the phase's climbing on grips that feel fine and swap max hangs for light repeaters at RPE 5 on a bigger edge with weight taken off. Avoid dynamic moves to crimps and long many-move attempts until it settles, and keep the hand moving with tendon glides instead of resting it completely. If it could be a pulley, stop and get it assessed: that is 6 weeks to 3 months, not a tweak.</li>
+      <li><b>Worn down midweek:</b> drop the run, ride or push work first, then the gym day. Keep the first item on the climbing cards.</li>
+      <li><b>Not mostly green in weeks 17–28:</b> make Day 4 sub-limit before you change anything else: board problems you can send in 1–4 tries, 4 tries at most on each. Paradigm's own strength week has two hard days and one easier climbing day, not three hard ones.</li>
+      <li><b>Long ride (2 h or more):</b> do it on Day 7 and take Day 3 off instead. Log it like any other day. If Day 1's warm-up hangs feel heavy after it, the 20% rule decides. Halve it in a deload week.</li>
+      <li><b>Lunch runs on Day 2 and Day 4:</b> fine. Keep Day 4's easy and hours before the board session. Day 5 is then mobility and easy climbing only, which suits Day 6.</li>
+      <li><b>Run club night:</b> swap it with the Day 5 run, with the same 10% cap.</li>
+      <li><b>Want more running or riding:</b> add it in weeks 1–16 only, about 10% a week, while the load ratio stays under 1.3. From week 17 it stays easy and no longer than the card.</li>
+      <li><b>Want to climb on Day 3:</b> swap Day 3 and Day 4, as long as Day 4 lands 48 h or more after Day 1's hangs. Log each session under its own card. Sore finger joint that morning: swap back.</li>
+      <li><b>Only 4 days:</b> drop Day 5.</li>
+      <li><b>Only 3 days:</b> keep Days 1, 4 and 6 and add 2 pull and core sets to Day 1.</li>
+      <li><b>Outdoor day:</b> swap it for Day 6 and take the next day off.</li>
+      <li><b>Good conditions or a climbing trip:</b> go. Climb, rest every second or third day, skip the hangboard. Back home, take up to three rest days if you are wrecked, then one easy day, and pick the plan up at the week you left.</li>
+      <li><b>Easy 20 mm hangs (+30% body weight at RPE 8):</b> keep adding weight, or switch to 15 mm at the start of a phase. Tests stay on 20 mm.</li>
+      <li><b>Extra board or outdoor day:</b> it replaces that week's hangs.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <details class="src"><summary>Where the rules come from</summary>
+  <div class="cols">
+   <div>
+    <h3>Paradigm's own articles, read in full</h3>
+    <ul class="r">
+     <li><a href="https://paradigmclimbingcoaching.substack.com/p/want-stronger-fingers-ep-1-max-hangs">Want Stronger Fingers? Ep 1: Max Hangs</a>: once or twice a week, never to failure, 3–6 s in hand, the 20% readiness rule, the next-morning check.</li>
+     <li><a href="https://paradigmclimbingcoaching.substack.com/p/want-stronger-fingers-3-repeaters">Want Stronger Fingers? #3: Repeaters</a>: 7 s on, 3 s off, RPE 5–7, change one thing at a time.</li>
+     <li><a href="https://paradigmclimbingcoaching.substack.com/p/how-to-incorporate-only-green-days">Only Green Days</a>: the session colours, and rest by how you come back rather than by the clock.</li>
+     <li><a href="https://www.paradigmclimbing.com/post/rest-or-climb-how-to-make-smart-training-decisions">Rest or Climb?</a>: one session of extra sets to failure cost him six weeks.</li>
+     <li><a href="https://www.paradigmclimbing.com/post/overtraining-for-climbing-3-powerful-strategies-to-stop-when-it-s-time-to-stop">Overtraining: 3 Strategies to Stop</a> and <a href="https://www.paradigmclimbing.com/post/why-less-is-more-the-secret-to-long-term-progress-in-training-for-climbing">Why Less Is More</a>: plan the session before it starts, set a timer, and add one or two new things per 4-week block, then judge them.</li>
+     <li><a href="https://paradigmclimbingcoaching.substack.com/p/unlocking-rock-climbing-potential">Productive Capacity and Yield Potential</a>: check what you have to give before every session, and do power and skill work fresh.</li>
+     <li><a href="https://www.paradigmclimbing.com/post/plateaus-in-climbing-why-they-happen-and-how-to-break-out-of-one">Plateaus in Climbing</a>: keep a routine 4–8 weeks, then change one variable, not many.</li>
+     <li><a href="https://www.paradigmclimbing.com/post/how-repeating-climbs-can-level-up-your-climbing">How Repeating Climbs Can Level Up Your Climbing</a>: why Day 4 repeats the same board set.</li>
+     <li>A <a href="https://www.trainingbeta.com/media/charlie-coaches-neely/">full 9-week programme he wrote</a>, public through TrainingBeta: maxes found once, in week 1; a light fifth cycle; no two climbing days in a row; stop at 90%.</li>
+     <li>His <a href="https://www.paradigmclimbing.com/post/video-analysis-how-to-use-it-to-improve-faster-and-increase-climbing-iq">Video Analysis</a> article: film every attempt and review it between goes.</li>
+     <li>His <a href="https://www.paradigmclimbing.com/training-plans">coaching plans</a> and <a href="https://www.paradigmclimbing.com/bouldering-progression-formula">Bouldering Progression Formula</a> pages: 9-week cycles with weekly check-ins, a daily readiness check-in, a tracked load ratio, training one day on, one day off, and dragging the whole programme forward when you are sick, away or injured.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Not checked: worth watching yourself</h3>
+    <p class="small">Notes exist for 52 of the channel's 311 videos. These bear on this plan and were not among them.</p>
+    <ul class="r">
+     <li><a href="https://www.youtube.com/watch?v=upbK834h9xY">Journaling for Climbing and Training (Webinar #14)</a>: what to track and how often.</li>
+     <li><a href="https://www.youtube.com/watch?v=rFzcuWBsQy8">Red Flags That Stall Your Progress (Webinar #15)</a></li>
+     <li><a href="https://www.youtube.com/watch?v=lTnYRs64DS8">Sleep and Climbing (Webinar #5)</a></li>
+     <li><a href="https://www.youtube.com/watch?v=eiNOIl-AdJI">6x2</a> and <a href="https://www.youtube.com/watch?v=uhu4yLOtHrc">Dream X 4</a>: his own power-endurance drills, a minute or two each. If they suit you, use them in weeks 37–39 in place of the 4×4s.</li>
+     <li><a href="https://www.youtube.com/watch?v=J7XGwKBz-Zk">Pre-Climbing Warm Up Routine</a>, <a href="https://www.youtube.com/watch?v=UWJCUMrss94">part 2</a> and <a href="https://www.youtube.com/watch?v=p2osi7N2YXM">PAP: Pre-Session Power Up</a></li>
+     <li><a href="https://www.youtube.com/watch?v=T3pFrRDZ1I8">Projecting Strategies for Bouldering (Webinar #16)</a>: for weeks 41–48.</li>
+    </ul>
+   </div>
+  </div></details>
+  <p class="small" style="margin-top:16px">An original plan written from standard periodisation (capacity, strength, max strength, power, power endurance, performance). The max-hang, repeater, readiness, deload and session-colour rules follow Charlie Schreiber's free Paradigm Climbing articles and videos. The 8-week test interval, the load-ratio cut-offs (from team-sport research; his app tracks the same ratio), the warm-up hang steps, the 15 mm switch and every run and ride volume are this plan's own calls, not his. It is not his Bouldering Progression Formula: that programme is paid, and only its outline (the same phase order) is public. It is not medical advice.</p>
+</div></section>
+
+<script>
+{
+const P=[
+{id:'cap',name:'Capacity',s:1,e:8,base:.42,goal:'Build volume, movement skill and tendon base. Day 6 is the only hard climbing; everything else stays sub-max.',days:[
+ ['Movement volume',['Capacity repeaters 20 mm, half crimp then open hand, first: 7 s on / 3 s off × 6, 2–3 sets in total, 3 min rest, RPE 5–7. Take weight off with feet or a pulley if needed. Progress one thing at a time: the third set first, then load','Drills, 15 min on easy problems while you are fresh: silent feet, hover hands, straight arms','4×4s: four V2–V3 problems back to back, 4 rounds, 4 min rest']],
+ ['Strength A',['Downstairs 1 · Pull-ups 4×6–8, RPE 7. Between sets: hanging knee raises 3×10 on the same bar. Rest 90 s after each pair','Downstairs 2 · Goblet squat 3×10, alternating with Romanian deadlift 3×10. Rest 60–90 s after each pair','Downstairs 3 · Reverse wrist curls 2×15. Rest 45–60 s','Upstairs · Push-ups 3×12. Rest 60 s']],
+ null,
+ ['Board base',['Board at 25–35°: 20–25 problems V2–V3, one go each, 1–2 min rest. Repeat the same set each week and count clean laps','ARC on the regular wall: 2×12 min of non-stop easy climbing, RPE 4–5. Link V0–V1 holds up, across and down, stepping off only to move to the next problem. No spray wall needed']],
+ ['Flash + mobility',['Hip mobility 15 min: 90/90, frog, deep squat hold, high-step stretch','Flash practice: 8 gym problems a grade or two under your limit (V3–V4), read each for a minute (find every hold, mime the moves, picture the send), then one go at full commitment. Count the flashes']],
+ ['Project',['Project V4–V5, 90 min, 3 min rest between goes','Hollow body 3×30 s, side plank 3×30 s each side']],
+ null]},
+{id:'bas',name:'Basic strength',s:9,e:16,base:.58,goal:'Raise finger and pulling strength with moderate loads and more limit climbing.',days:[
+ ['Fingers + limit',['Max hangs 20 mm, half crimp: 10 s at RPE 8, 4–5 sets, 3 min rest, 3+ s left in hand. Add weight only when the same weight feels a full RPE point easier, with 2 s more in hand, two sessions running','Limit boulders V5–V6: 4 problems, up to 4 good tries each, 5 min rest, stop when power drops']],
+ ['Strength B',['Weighted pull-ups 5×5, RPE 8','Dips or push press 4×6','Deadlift 4×5, RPE 7','Tuck front lever 4×8 s','Pallof press 3×10 each side']],
+ null,
+ ['Board',['Board benchmarks V3–V5: 6–8 problems, 3 tries each, 2–3 min rest. Keep 4 of them the same every week and count the sends','ARC 2×10 min']],
+ ['Technique + mobility',['Drill block 30 min on V2–V4: inside flags, drop-knees, heel and toe hooks, counter-rotating before a barn door starts','Hip mobility 15 min']],
+ ['Flash pyramid + project',['Flash pyramid: 4×V3, 3×V4, 2×V5, 1×V6','Project 45 min']],
+ null]},
+{id:'max',name:'Max strength',s:17,e:28,base:.78,goal:'Peak finger and pulling force. Low volume, heavy, full rest between efforts.',days:[
+ ['Max hangs + limit',['Max hangs 20 mm, half crimp: 10 s at RPE 8–9, 4–5 sets (5–6 from week 21), 3–5 min rest, 3+ s left in hand, never to failure. Same add-weight rule','Limit boulders V5–V7: 2–3 problems of 3–5 hard moves, 2–4 quality tries each, 5 min rest or more, 45 min total. Change the wall angle or hold type every 4 weeks']],
+ ['Heavy strength',['Weighted pull-ups 5×3, RPE 8–9','One-arm lock-off 3×5 s each arm at 90°','Deadlift 5×3, RPE 8','Overhead press 3×5','Front lever progression 4×6 s']],
+ null,
+ ['Board limit',['Board at 40°: 4–6 problems V5–V7, max 4 tries each, 5 min rest or more','Stop when moves get sloppy']],
+ ['Easy volume',['Easy climbing V1–V3, 30 min, slab and big holds, or skip it: tomorrow comes first','Hip mobility 15 min']],
+ ['Project day',['Hardest gym or outdoor project, 2 h max, 4–5 min rest']],
+ null]},
+{id:'pow',name:'Power',s:29,e:36,base:.9,goal:'Turn strength into speed. Few reps, full rest, every move fast. Power needs a fresh body: if you are not fresh, wait a day.',days:[
+ ['Hangs + power',['Max hangs, half crimp: 10 s, 3 sets, RPE 8, first while fresh','Campus ladders 1-3-5 on big rungs, 5 sets, straight after the hangs: optional, and only with 2+ years of pain-free hangboarding and no finger, elbow or shoulder injury in the last 12 months. Otherwise skip','Limit dynos and coordination boulders: 5 problems, explosive intent, 3–5 min rest','Explosive pull-ups 5×3, fast up, slow down']],
+ ['Power gym',['Weighted pull-ups 3×3, RPE 8','Box jumps 4×3','Med-ball slams 3×6']],
+ null,
+ ['Board power',['Board at 40°: 5–6 short problems (3–5 moves) built around one big move, max 4 tries each, 5 min rest','Stop when the move slows down. Tired power work only teaches slow']],
+ ['Mobility + easy',['Hip mobility 20 min','Easy climbing 20 min on jugs, or skip it: tomorrow comes first']],
+ ['Project day',['Hardest project, powerful or dynamic style, 90 min, 5 min rest or more']],
+ null]},
+{id:'pe',name:'Power endurance',lab:'Power end.',s:37,e:40,base:.84,goal:'Repeat hard moves on short rest. A short block on purpose: two sessions a week for three weeks, then deload and test.',days:[
+ ['Hangs + sub-max batch',['Max hangs, half crimp: 10 s, 3 sets, RPE 8, first. Maintenance only','Sub-max batch: pick 8 problems that took you 3–12 tries. Climb as many as you can, one focused try at a time, 3 min rest. Count the sends and beat it next week']],
+ ['Maintenance gym',['Weighted pull-ups 2×3, RPE 8','Dips 2×6','Core 10 min']],
+ null,
+ ['Board 4×4s',['Board 4×4s: four V4–V5 problems back to back, 4 rounds, 4 min rest','Finish each round with a little left (RPE 9 at most). Add a round only when the last one stayed clean']],
+ ['Mobility + easy',['Hip mobility 20 min','Easy climbing 20 min on jugs, or skip it: tomorrow comes first']],
+ ['Project day',['Project 75 min, full rest. No laps afterwards: this week already has two endurance sessions']],
+ null]},
+{id:'per',name:'Performance',s:41,e:48,base:.74,goal:'Three short, sharp climbing days. Keep the intensity, cut the volume, arrive fresh and send.',days:[
+ ['Hangs + project',['Max hangs, half crimp: 10 s, 3 sets, RPE 8, first. Maintenance only','Project 90 min with full rest']],
+ ['Maintenance',['Weighted pull-ups 2×3','Push-ups 2×10','Core 15 min']],
+ null,
+ ['Board, short',['4 hard board problems, 45 min total, 5 min rest. Stop while you still feel strong']],
+ null,
+ ['Send day',['Your target problems, outdoors or in the gym']],
+ null]},
+{id:'tra',name:'Transition',s:49,e:52,base:.2,goal:'Recover. Climb for fun, no hangboard, no limit, no weights. Plan the next year.',days:[
+ ['Easy climbing',['60 min, anything you enjoy, nothing hard']],null,null,
+ ['Easy climbing',['60 min, new styles: slab, crack, comp boulders']],null,
+ ['Other sport',['Run, ride, swim or hike']],null]}];
+const DN=[1,2,3,4,5,6,7].map(n=>'Day '+n);
+const ENDC='That’s the whole session: no extra climbing after this. Pumped or not, stop here and save it for next time. Mobility or stretching is fine';const CLIMBX=/(problem|climbing|Project|Board|board|repeaters|4×4|Flash practice|ARC|Max hangs|Limit |Campus|Send day|traverse)/;
+const NOON='Easy run at noon, 30–40 min, RPE 4–5, conversational. Every Tuesday and Thursday';
+const PUSH='Push and core 25 min: planche leans 4×10 s, dips 3×6–8, hollow body 3×30 s';
+const EX={
+cap:{1:['run',['Easy run 30–40 min, RPE 4–5, before the weights or that morning']],2:['Ride + push',['Ride 60–90 min steady, RPE 4–5',PUSH]],4:['run',['Run 45–50 min with 6×1 min quick, or run club']]},
+bas:{1:['run',['Easy run 30–40 min, RPE 4–5, before the weights or that morning']],2:['Ride + push',['Ride 75–90 min with 3×8 min at RPE 7',PUSH]],4:['run',['Run 45 min steady, RPE 5–6, or run club']]},
+max:{1:['run',['Easy run 30 min, RPE 4, before the weights or that morning']],2:['Ride + push',['Ride 60–75 min easy, RPE 4. Endurance stays easy this phase',PUSH]],4:['run',['Easy run 40 min, RPE 4']]},
+pow:{1:['run',['Easy run 30 min, RPE 4, before the gym or that morning']],2:['Ride + push',['Ride 60–75 min easy, RPE 4',PUSH]],4:['run',['Easy run 40 min with 4 relaxed strides']]},
+pe:{1:['run',['Easy run 30 min, RPE 4, before the gym or that morning']],2:['Ride + push',['Ride 60 min easy, RPE 4',PUSH]],4:['run',['Easy run 30–40 min, RPE 4']]},
+per:{1:['run',['Easy run 30 min, RPE 4']],2:['Ride + push',['Ride 60 min easy, RPE 4',PUSH]],4:['Easy run + mobility',['Easy run 30 min, RPE 3–4. Skip it if legs feel heavy before send day','Hip mobility 15 min']]},
+tra:{1:['Easy run',['30 min, conversational']],2:['Easy ride',['60–90 min, conversational']],4:['Run or ride',['Ride 45–60 min easy, or a run no longer than last month\'s longest']]}};
+const TESTS=[['Max hang 10 s, 20 mm, half crimp','added kg @ body weight, with 3 s left in hand'],['Weighted pull-up 3RM','added kg'],['Hardest board flash','grade + angle'],['Hardest send','grade']];
+const TW=[1,8,16,24,32,40,48];
+const BEN=['Warm up fully, as for a max hang day','Max hang: work up in small jumps with 3–5 min rest, 5 hangs at most. Stop at the heaviest 10 s hang that still leaves 3 s in hand','Weighted pull-up, full grip on the bar: 5 at body weight, then sets of 3 from +10 lb, adding 10–15 lb a set while it moves fast and 5 lb once it slows, 3–4 min rest. Aim to find it in 4–6 working sets. Your result is the heaviest clean set of 3: dead hang at the bottom, chin over the bar, no kipping','Board: flash attempts on 3–4 problems at your flash grade','Record them in the Benchmarks table. No more climbing today'];
+const SKIP=/^(Max hangs|Capacity repeaters|Limit |Campus)/,FRI=/^(Flash practice|Drill block|Easy climbing)/,EASE=/^(Board at 40°|Hardest|Project|4 hard board)/;
+const CN=[['g','green'],['y','yellow'],['o','orange'],['r','red']];
+const tally=ws=>{const c={};ws.forEach(w=>{for(let i=0;i<7;i++){const v=store[`cw${w}d${i}`];if(v)c[v]=(c[v]||0)+1}});return c};
+const ctxt=c=>CN.filter(([k])=>c[k]).map(([k,n])=>`${c[k]} ${n}`).join(', ');
+const $=id=>document.getElementById(id);
+const col=id=>`var(--${id})`;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ph=w=>P.find(p=>w>=p.s&&w<=p.e);
+const dl=w=>w%4===0&&w<49;
+const inten=w=>{const p=ph(w);if(p.id==='tra')return p.base;const i=(w-1)%4;return dl(w)?p.base*.55:Math.min(1,p.base+i*.05)};
+let store={};try{store=JSON.parse(localStorage.getItem('byp')||'{}')}catch(e){}
+let _sync=null,ADJ={};const save=()=>{try{localStorage.setItem('byp',JSON.stringify(store))}catch(e){}if(_sync)_sync()};
+const pad=n=>String(n).padStart(2,'0');
+const fmt=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const nextMon=()=>{const d=new Date();d.setHours(0,0,0,0);const k=(8-d.getDay())%7;d.setDate(d.getDate()+(k===0&&d.getDay()!==1?7:k));return d};
+let autoStart=false;if(!store.start){store.start=fmt(nextMon());autoStart=true}
+const startLocked=()=>Object.keys(store).some(k=>/^dw\d+d\d$/.test(k));const lockS=()=>{const l=startLocked(),e=$('start');e.disabled=l;e.title=l?'Locked so your log can’t be lost. Ask Claude if Day 1 really needs to change.':''};
+$('start').value=store.start;lockS();
+const pushes=()=>Array.isArray(store.push)?store.push:[];
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const dateOf=n=>{const ps=new Set(pushes());let d=parse(store.start),k=0;for(;;){if(!ps.has(fmt(d))){if(k===n)return d;k++}d=add(d,1)}};
+const todayIdx=()=>{const t=new Date();t.setHours(0,0,0,0);const s0=parse(store.start);if(t<s0)return Math.floor((t-s0)/864e5);const ps=new Set(pushes());let k=0;for(let d=s0;d<t;d=add(d,1))if(!ps.has(fmt(d)))k++;return k};
+const curWeek=()=>Math.floor(todayIdx()/7)+1;
+const slot=n=>{const w=Math.floor(n/7)+1,i=n%7,p=ph(w);return p?{w,i,p}:null};
+const isTrain=n=>{const s=slot(n);return !!s&&!!(s.p.days[s.i]||(EX[s.p.id]||{})[s.i])};
+const isDone=n=>{const s=slot(n),k=`w${s.w}d${s.i}`;return !!(store[k]||store['m'+k]||store['c'+k]||(TW.includes(s.w)&&s.i===(s.w===1?0:5)&&[0,1,2,3].some(t=>store[`t${t}w${s.w}`])))};
+let autoN=0,autoD=0;
+const adapt=()=>{const t=new Date();t.setHours(0,0,0,0);if(store.noauto===fmt(t)||pushes().includes(fmt(t)))return;const ti=todayIdx();let m=-1;for(let n=Math.min(ti,364)-1;n>=0;n--){if(!isTrain(n))continue;if(isDone(n))break;m=n}if(m<0)return;const ps=pushes().slice();let c=0;for(let d=dateOf(m);d<t;d=add(d,1))if(!ps.includes(fmt(d))){ps.push(fmt(d));c++}if(!c)return;store.push=ps;save();autoN=c;autoD=m%7+1};
+let sel=Math.min(52,Math.max(1,curWeek()));
+const short=n=>({'Basic strength':'Basic','Power endurance':'PE','Performance':'Perform','Transition':'Rest'}[n]||n);
+const wide=()=>window.innerWidth>700;
+function wall(){
+ $('phs').innerHTML=P.map(p=>`<div class="ph" style="grid-column:${p.s}/${p.e+1};border-color:${col(p.id)}">${wide()?(p.lab||p.name):short(p.name)}</div>`).join('');
+ const cw=curWeek();
+ let b='',t='';
+ for(let w=1;w<=52;w++){const p=ph(w);
+  b+=`<button class="bar${dl(w)?' dl':''}${w===sel?' sel':''}${w===cw?' now':''}" style="height:${Math.round(inten(w)*100)}%;background-color:${col(p.id)}" data-w="${w}" aria-label="Week ${w}, ${p.name}${dl(w)?', deload':''}"></button>`;
+  t+=`<span>${w===1||w%(wide()?4:8)===0?w:''}</span>`}
+ $('bars').innerHTML=b;$('ticks').innerHTML=t;
+ $('key').innerHTML=P.map(p=>`<span><i class="sw" style="background:${col(p.id)}"></i>${p.name} · wk ${p.s}–${p.e}</span>`).join('')+'<span><i class="sw" style="background:repeating-linear-gradient(135deg,var(--soft) 0 3px,transparent 3px 6px)"></i>Deload</span><span>● today</span>';
+}
+function week(){
+ const p=ph(sel),d0=dateOf((sel-1)*7),d1=dateOf(sel*7-1),ti=todayIdx(),tp=pushes().includes(fmt(new Date()));
+ const md=d=>d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
+ $('wkT').innerHTML=`<span class="tag" style="background:${col(p.id)};color:${p.id==='bas'||p.id==='per'?'var(--bg)':'#fff'}">${p.name}</span>Week ${sel} <span style="color:var(--soft);font-size:.7em;white-space:nowrap">${md(d0)}–${md(d1)}</span>`;
+ $('wkG').textContent=p.goal;
+ const np=pushes().length;$('unpush').hidden=!np;$('pushT').textContent=np?`Pushed ${np} day${np>1?'s':''} so far${tp?'. Today is a rest day; the plan picks up tomorrow':''}.`:'For pain, a tweak or soreness. Everything moves back a day. A session you do not log moves to the next day by itself.';
+ const notes=[];
+ if(autoN&&sel===curWeek())notes.push(`<b>Plan moved back ${autoN} day${autoN>1?'s':''}.</b> Day ${autoD} was not logged, so it is today's session and everything after it follows. Nothing is doubled up. Did it already, or dropping it? Tick it Done, then press Undo.`);
+ if(dl(sel))notes.push('<b>Deload week.</b> Same sessions, half the sets, half the run and ride time, RPE 2 lower. No hangboard, limit bouldering or campus.'+(p.id==='per'&&!TW.includes(sel)?' Day 6\'s send day stays: you should be at your freshest.':''));
+  if(TW.includes(sel))notes.push(sel===1?'<b>Baseline week.</b> Day 1 is benchmarks. Work up in small jumps and stop early: too light is fine. A first test usually reads low, so treat week 8 as the real starting line.':'<b>Test week.</b> Benchmarks go on Day 6 and replace that session. No climbing on Day 5. They are the only hangboard work this week. Anything tweaky: skip the hang test and pick it up at the next benchmark.');
+ if(sel>2&&sel<49&&TW.includes(sel-1))notes.push('<b>Week after a test.</b> Day 6 was a near-max effort two days ago. Day 1\'s hangs: the fewest sets, lighter than the test weight, with 5–6 s in hand.');
+ if(dl(sel)){const ws=[sel-3,sel-2,sel-1],hs=ws.filter(w=>store[`hw${w}d0`]).map(w=>`wk ${w}: ${esc(store[`hw${w}d0`])}`),cc=ctxt(tally(ws));
+  notes.push(`<b>Look back over weeks ${sel-3}–${sel-1}.</b> ${hs.length?`Hang log: ${hs.join(' · ')}. `:''}${cc?`Came in: ${cc}. `:''}Is the same hang weight feeling easier? More clean laps on the same board set? Mostly green days? If not, add rest before you add training.`)}
+ $('wkN').innerHTML=notes.map(n=>`<p class="note" style="border-color:${col(p.id)}">${n}</p>`).join('');
+ const X=EX[p.id]||{};
+ const dd=i=>{const n=(sel-1)*7+i,dn=store[`dw${sel}d${i}`];if(dn&&store[`w${sel}d${i}`])return `<span>Done ${parse(dn).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})} ✓</span>`;return `<span>${dateOf(n).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}${n===ti&&!tp?' · today':''}</span>`};
+ const tw=TW.includes(sel),dw=dl(sel);
+ $('days').innerHTML=p.days.map((d0,i)=>{const x0=X[i],x=sel>=2&&x0&&x0[0]==='run'?null:x0;let d=d0?(x?[d0[0]+' + '+x[0],d0[1].concat(x[1])]:d0):(x||null);
+  if(tw&&i===(sel===1?0:5))d=['Benchmarks',sel===1?BEN.slice(0,4).concat('Record them in the Benchmarks table. Then 30 min easy climbing with drills: silent feet, hover hands, straight arms'):BEN];
+  const A=ADJ[`w${sel}d${i}`];let aw='';if(A&&Array.isArray(A.items)&&A.items.length){d=[esc(A.title||(d?d[0]:'Session')),A.items.map(t=>esc(String(t)))];if(A.why)aw=`<p class="adj">Adjusted by Claude: ${esc(A.why)}</p>`}
+  {const dn0=store[`dw${sel}d${i}`],dow=(dn0?parse(dn0):dateOf((sel-1)*7+i)).getDay();if(sel>=2&&(dow===2||dow===4)&&!(d&&d[1].some(t=>/^(Easy run|Run )/.test(t))))d=d?[d[0]+' + noon run',d[1].concat(NOON)]:['Easy run at noon',[NOON]]}
+  if(d&&d[0]!=='Benchmarks'&&d[1].some(t=>CLIMBX.test(t))&&!d[1].includes(ENDC))d=[d[0],d[1].concat(ENDC)];
+  if(!d)return `<div class="day rest"><div class="dn">${DN[i]}${dd(i)}</div><div class="dt">Rest</div><ul><li>Walk, stretch, sleep</li></ul></div>`;
+  const k=`w${sel}d${i}`,ok=!!store[k],ben=d[0]==='Benchmarks';
+  const out=x=>!ben&&((dw&&SKIP.test(x))||(tw&&sel>1&&i===4&&FRI.test(x)));
+  const sl=(x,j)=>{if(i!==1||ben||/^(Easy run|Run|Ride)/.test(x))return '';const id=`s${k}i${j}`;let last='';for(let w=sel-1;w>=1&&!last&&ph(w)===p;w--){const v=store[`sw${w}d${i}i${j}`];if(v)last=`Last: ${v} (wk ${w})`}const m=/(\d+)×/.exec(x),n=Math.min(8,m?+m[1]:1);let cb='';for(let q=0;q<n;q++){const c=`x${k}i${j}n${q}`;cb+=`<label class="st"><input type="checkbox" data-set="1" id="${c}" ${store[c]?'checked':''}>Set ${q+1}</label>`}return `<div class="sets">${cb}</div><label class="hl"><input type="text" id="${id}" value="${esc(store[id]||'')}" placeholder="Reps or weight, optional" aria-label="Reps or weight for each set">${last?`<span>${esc(last)}</span>`:''}</label>`};
+  let li=d[1].map((x,j)=>out(x)?`<li><s>${x.split(':')[0].replace(', or skip it','')}</s><span class="sk">${dw&&SKIP.test(x)?'Skip: deload week':'Skip: test tomorrow'}</span></li>`:dw&&!ben&&EASE.test(x)?`<li><s>${x.split(/[:,]/)[0]}</s><span class="sk">Deload: half as long, on problems you can do in 1–3 tries</span></li>`:`<li>${x}${sl(x,j)}</li>`).join('');
+  if(dw&&!ben&&d[1].some(x=>SKIP.test(x))&&!d[1].some(x=>!out(x)&&/climb|problem|Project/i.test(x)))li=`<li>Easy climbing 45 min, RPE 5–6: drills and flow, nothing hard</li>`+li;
+  const cv=store['c'+k]||'',cs=p.id==='tra'?'':`<label class="hl">Coming in<select id="c${k}"><option value="">Not marked</option>${[['g','Green: better'],['y','Yellow: same'],['o','Orange: down'],['r','Red: way down']].map(([v,t])=>`<option value="${v}"${cv===v?' selected':''}>${t}</option>`).join('')}</select></label>`;
+  const nt=`<label class="hl">What else happened<textarea id="n${k}" rows="2" placeholder="Swapped a session, skipped something, a tweak, how it went">${esc(store['n'+k]||'')}</textarea></label>`;
+  let hl='';
+  if(i===0&&p.id!=='tra'&&!dl(sel)&&sel>1){let last='';for(let w=sel-1;w>=1&&!last;w--){const v=store[`hw${w}d0`];if(v)last=`Last: ${v} (wk ${w})`}
+   hl=`<label class="hl">Hang weight and RPE<input type="text" id="h${k}" value="${esc(store['h'+k]||'')}" placeholder="e.g. +5 kg, RPE 8">${last?`<span>${esc(last)}</span>`:''}</label>`}
+  return `<div class="day${ok?' ok':''}" style="--c:${col(p.id)}"><div class="dn">${DN[i]}${dd(i)}</div><div class="dt">${d[0]}</div>${aw}${A&&A.feedback?`<p class="adj">Claude’s feedback: ${esc(A.feedback)}</p>`:''}<p class="yn" id="y${k}">${store['n'+k]?'You wrote: '+esc(store['n'+k]):''}</p><ul>${li}</ul>${hl}<div class="ld"><label>Min<input type="number" inputmode="numeric" min="0" max="300" id="m${k}" value="${store['m'+k]||''}"></label>${/\brun\b/i.test(d[0])||d[1].some(x=>/^(Easy run|Run )/.test(x))?`<label>Run km<input type="number" inputmode="decimal" min="0" max="100" step="0.1" id="km${k}" value="${esc(store['km'+k]||'')}"></label>`:''}<label>RPE<input type="number" inputmode="decimal" min="1" max="10" step="0.5" id="r${k}" value="${store['r'+k]||''}"></label></div>${cs}${nt}<label class="done"><input type="checkbox" id="${k}" ${ok?'checked':''}>Done</label></div>`}).join('');
+ document.querySelectorAll('.bar').forEach(b=>b.classList.toggle('sel',+b.dataset.w===sel));load();clog();
+}
+const wl=(w,ds=[0,1,2,3,4,5,6])=>ds.reduce((t,i)=>{const k=`w${w}d${i}`;return t+(+store['m'+k]||0)*(+store['r'+k]||0)},0);
+const CD=[0,3,5],wc=w=>wl(w,CD);
+function load(){
+ const base=f=>[1,2,3,4,5].map(i=>sel-i).filter(w=>w>=1&&!dl(w)).map(w=>f(w)).filter(x=>x>0);
+ const a=wl(sel),prev=base(wl);
+ let s;
+ if(!a)s='Log minutes and RPE on each day to see this week\'s load against your recent average.';
+ else if(prev.length<2)s=`Load this week: ${Math.round(a)}. The ratio appears once two earlier full weeks are logged.`;
+ else{const c=prev.reduce((x,y)=>x+y,0)/prev.length,r=a/c;
+  const v=r>1.5?'well above your recent average':r>1.3?'rising fast. No increases next week':r<.8?(dl(sel)?'a light week, as a deload should be':'a light week. Build back gradually'):'in range';
+  s=`Load this week: ${Math.round(a)} · average of your last ${prev.length} full weeks: ${Math.round(c)} · ratio ${r.toFixed(2)}, ${v}.`;
+  const ac=wc(sel),pc=base(wc);
+  if(ac&&pc.length>=2){const rc=ac/(pc.reduce((x,y)=>x+y,0)/pc.length);
+   s+=` Climbing days alone (Days 1, 4, 6): ${rc.toFixed(2)}${rc>1.5?', well above: add a rest day and drop the hardest finger session':rc>1.3?', rising fast: hold next week':''}.`}}
+ const c=tally([sel]),ct=ctxt(c);
+ if(ct)s+=` Came in: ${ct}.`+(c.r?' A red day: several easy days, no hangs or limit work until you come in feeling normal.':c.o?' An orange day: add a rest day before the next hard session.':'');
+ const km=[0,1,2,3,4,5,6].reduce((t,i)=>t+(+store[`kmw${sel}d${i}`]||0),0);if(km)s+=` Running: ${Math.round(km*10)/10} km this week.`;
+ $('wkL').textContent=s}
+function log(){
+ const old=Object.keys(store).map(k=>{const m=/^t\d+w(\d+)$/.exec(k);return m&&store[k]?+m[1]:0}).filter(w=>w&&!TW.includes(w));
+ const ws=[...new Set(TW.concat(old))].sort((a,b)=>a-b);
+ $('log').innerHTML=`<tr><th>Test</th><th>Record</th>${ws.map(w=>`<th>Wk ${w}${TW.includes(w)?'':'*'}</th>`).join('')}</tr>`+
+ TESTS.map((t,i)=>`<tr><td><b>${t[0]}</b></td><td class="small">${t[1]}</td>${ws.map(w=>`<td><input id="t${i}w${w}" aria-label="${t[0]}, week ${w}" value=""></td>`).join('')}</tr>`).join('');
+ TESTS.forEach((t,i)=>ws.forEach(w=>{const el=$(`t${i}w${w}`);el.value=store[el.id]||''}));
+ $('logN').hidden=!old.length;
+}
+
+adapt();sel=Math.min(52,Math.max(1,curWeek()));
+wall();week();log();
+$('bars').addEventListener('click',e=>{const b=e.target.closest('.bar');if(b){sel=+b.dataset.w;week()}});
+$('prev').onclick=()=>{if(sel>1){sel--;week()}};
+$('next').onclick=()=>{if(sel<52){sel++;week()}};
+$('today').onclick=()=>{sel=Math.min(52,Math.max(1,curWeek()));week()};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft'&&sel>1){sel--;week()}if(e.key==='ArrowRight'&&sel<52){sel++;week()}});
+$('days').addEventListener('change',e=>{if(e.target.type==='checkbox'){store[e.target.id]=e.target.checked;if(!e.target.dataset.set&&/^w\d+d\d$/.test(e.target.id)){if(e.target.checked){const t0=new Date();t0.setHours(0,0,0,0);store['d'+e.target.id]=fmt(t0)}else delete store['d'+e.target.id]}save();if(!e.target.dataset.set)e.target.closest('.day').classList.toggle('ok',e.target.checked)}else if(e.target.tagName==='SELECT'){store[e.target.id]=e.target.value;save();load()}});
+$('days').addEventListener('click',e=>{const t=e.target.closest('.dt');if(t&&t.closest('.day.ok'))t.closest('.day').classList.toggle('open')});
+$('days').addEventListener('input',e=>{const t=e.target.type;if(t==='number'||t==='text'||t==='textarea'){store[e.target.id]=e.target.value;save();if(t==='textarea'){const y=$('y'+e.target.id.slice(1));if(y)y.textContent=e.target.value?'You wrote: '+e.target.value:'';clog()}if(t==='number')load()}});
+$('log').addEventListener('input',e=>{store[e.target.id]=e.target.value;save()});
+function clog(){const L=$('cl');if(!L)return;const ks=new Set();for(const k in store){const m=/^n(w\d+d\d)$/.exec(k);if(m&&store[k])ks.add(m[1])}for(const k in ADJ)if(/^w\d+d\d$/.test(k)&&ADJ[k]&&(ADJ[k].why||ADJ[k].feedback))ks.add(k);
+ const arr=[...ks].map(k=>{const m=/^w(\d+)d(\d)$/.exec(k);return{k,w:+m[1],i:+m[2]}}).filter(x=>x.w>=1&&x.w<=52).sort((a,b)=>b.w-a.w||b.i-a.i);
+ if(!arr.length){L.innerHTML='<li class="small">Nothing yet. Write under “What else happened” on a day, and Claude’s feedback shows up here.</li>';return}
+ L.innerHTML=arr.map(({k,w,i})=>{const A=ADJ[k]||{},dn=store['d'+k],dt=(dn?parse(dn):dateOf((w-1)*7+i)).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}),p=ph(w),d0=p&&p.days[i],title=Array.isArray(A.items)&&A.items.length&&A.title?A.title:(d0?d0[0]:'');
+  return `<li><div class="clh">Week ${w} · Day ${i+1} · ${dt}${title?' · '+esc(title):''}${store[k]?' ✓':''}</div>${store['n'+k]?`<div><b>You wrote:</b> ${esc(store['n'+k])}</div>`:''}${A.why?`<div><b>What changed:</b> ${esc(A.why)}</div>`:''}${A.feedback?`<div><b>Claude’s feedback:</b> ${esc(A.feedback)}</div>`:''}</li>`}).join('')}
+(async()=>{const SS=$('syncS');const say=t=>{SS.textContent=t};let db=null;
+ try{db=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){db=null}
+ if(!db){say('Saved on this device only. Sign in to claude.ai to save to your account.');return}
+ say('Connecting to your account…');const tm=setTimeout(()=>say('Your account is not answering yet. Everything is still saved on this device.'),10000);
+ let pend=false;const rr=()=>{const a=document.activeElement;if(a&&a.closest&&a.closest('#days,#log')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)){pend=true;return}pend=false;sel=Math.min(52,Math.max(1,curWeek()));$('start').value=store.start;lockS();wall();week()};
+ document.addEventListener('focusout',()=>{if(pend)setTimeout(()=>{if(pend)rr()},50)});
+ const main=db.doc('log/main');let ready=false,busy=false,again=false,t=null,last='',dirty=false;const st=o=>JSON.stringify(Object.keys(o).sort().reduce((a,k)=>(a[k]=o[k],a),{}));
+ const push=async()=>{if(!ready)return;if(busy){again=true;return}const body=JSON.stringify(store);if(body===last)return;busy=true;
+  try{await main.set({byp:JSON.parse(body),at:new Date().toISOString()});last=body;if(JSON.stringify(store)===body)dirty=false;say('Saved to your account ✓')}catch(e){say('Not saved to your account yet. Still saved on this device.')}
+  busy=false;if(again){again=false;push()}};
+ _sync=()=>{dirty=true;clearTimeout(t);t=setTimeout(push,1200)};
+ let claudeQ=null;const applyClaude=()=>{if(!ready||!claudeQ)return;const c=claudeQ;claudeQ=null;if(!c.at||store.cAt===c.at||!c.set||typeof c.set!=='object')return;
+  for(const k in c.set){if(/^[A-Za-z0-9_]{1,40}$/.test(k))store[k]=c.set[k]}store.cAt=c.at;if(c.set.start)autoStart=false;save();rr()};
+ try{main.onSnapshot(s=>{if(s.metadata.fromCache||s.metadata.hasPendingWrites)return;clearTimeout(tm);
+  const d=s.exists?s.data():null,r=d&&d.byp&&typeof d.byp==='object'?d.byp:null;
+  if(!ready){ready=true;if(r){const m=Object.assign({},r,store);if(autoStart&&r.start){m.start=r.start;autoStart=false}for(const k in m)store[k]=m[k];try{localStorage.setItem('byp',JSON.stringify(store))}catch(e){}rr()}
+   say('Saved to your account ✓');push();applyClaude();return}
+  if(r&&!busy&&!dirty){if(st(r)!==st(store)){for(const k in r)store[k]=r[k];last=JSON.stringify(store);try{localStorage.setItem('byp',last)}catch(e){}rr();say('Updated from your other device ✓')}}},
+  e=>{clearTimeout(tm);say('Could not reach your account. Everything is still saved on this device.')});
+ db.doc('log/claude').onSnapshot(s=>{if(s.metadata.fromCache||!s.exists)return;claudeQ=s.data();applyClaude()},()=>{});
+ db.collection('adjust').onSnapshot(s=>{if(s.metadata.fromCache&&!s.size)return;const m={};s.docs.forEach(x=>{m[x.id]=x.data()});ADJ=m;rr()},()=>{})}catch(e){clearTimeout(tm);say('Could not reach your account. Everything is still saved on this device.')}
+})();
+(async()=>{const S=$('nS'),L=$('nL'),B=$('nAdd'),T=$('nT');let db=null,first=true;const tm=setTimeout(()=>{if(first)S.textContent='Notes are taking a while to load. They will appear when they do.'},10000);
+ try{db=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){db=null}
+ if(!db){clearTimeout(tm);S.textContent='Notes need you signed in to claude.ai on this page.';return}
+ const ST={new:'Waiting for Claude',seen:'Claude is on it',done:'Done',wont:'Not changed'};
+ const draw=rows=>{L.replaceChildren();rows.sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));const open=rows.filter(r=>r.status!=='done'&&r.status!=='wont').length;S.textContent=rows.length?`${open} waiting · ${rows.length-open} reviewed`:'No notes yet. Type one above.';
+  rows.forEach(r=>{const li=document.createElement('li');if(r.status==='done'||r.status==='wont')li.className='dn';const t=document.createElement('div');t.textContent=r.text||'';const m=document.createElement('div');m.className='nm';const st=document.createElement('span');st.className='nst';st.textContent=ST[r.status]||ST.new;m.append(st,document.createTextNode(` · ${r.at?new Date(r.at).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):''}${r.ref?' · '+r.ref:''}`));li.append(t,m);
+   if(r.reply){const p=document.createElement('div');p.className='nr';p.textContent='Claude: '+r.reply;li.append(p)}
+   if(!r.status||r.status==='new'){const x=document.createElement('button');x.type='button';x.textContent='Remove';x.onclick=async()=>{x.disabled=true;try{await db.doc('notes/'+r.id).delete()}catch(e){x.disabled=false;S.textContent='That was not removed. Try again.'}};li.append(x)}L.append(li)})};
+ try{db.collection('notes').onSnapshot(snap=>{first=false;clearTimeout(tm);B.disabled=false;draw(snap.docs.map(d=>Object.assign({},d.data(),{id:d.id})))},()=>{clearTimeout(tm);S.textContent='Notes could not load. Reload the page to try again.'})}catch(e){clearTimeout(tm);S.textContent='Notes could not load. Reload the page to try again.'}
+ B.onclick=async()=>{const v=T.value.trim();if(!v)return;B.disabled=true;const id='n'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  try{await db.doc('notes/'+id).set({text:v.slice(0,2000),at:new Date().toISOString(),status:'new',ref:$('nW').checked?`Week ${sel}`:''});T.value='';S.textContent='Added. Say “check my notes” to Claude when you want them reviewed.'}catch(e){S.textContent='That note was not saved. Try again.'}B.disabled=false}})();
+$('push').onclick=()=>{const ps=new Set(pushes());let d=new Date();d.setHours(0,0,0,0);const s0=parse(store.start);if(d<s0)d=s0;while(ps.has(fmt(d)))d=add(d,1);store.push=pushes().concat(fmt(d));save();wall();week()};
+$('unpush').onclick=()=>{const t=new Date();t.setHours(0,0,0,0);store.push=pushes().slice(0,-(autoN||1));if(autoN)store.noauto=fmt(t);autoN=0;save();sel=Math.min(52,Math.max(1,curWeek()));wall();week()};
+$('start').addEventListener('change',e=>{if(!e.target.value||startLocked()){e.target.value=store.start;lockS();return}autoStart=false;store.start=e.target.value;save();sel=Math.min(52,Math.max(1,curWeek()));wall();week()});
+let lw=wide();const ro=new ResizeObserver(()=>{if(wide()!==lw){lw=wide();wall();week()}});ro.observe(document.body);
+}
+</script>
+</body></html>
